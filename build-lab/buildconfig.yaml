@@ -1,0 +1,21 @@
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: cakephp-build
+spec:
+  source:
+    type: Git
+    git:
+      uri: https://github.com/sclorg/cakephp-ex.git
+
+  strategy:
+    type: Source
+    sourceStrategy:
+      from:
+        kind: DockerImage
+        name: registry.redhat.io/ubi9/php-83:latest
+
+  output:
+    to:
+      kind: ImageStreamTag
+      name: cakephp-app:latest

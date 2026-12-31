@@ -1,0 +1,12 @@
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: cakephp-app
+spec:
+  tags:
+    - name: latest
+      from:
+        kind: DockerImage
+        name: registry.redhat.io/ubi9/php-83:latest
+      importPolicy:
+        scheduled: false
