@@ -1,0 +1,41 @@
+
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: php-s2i
+  labels:
+    app: php-s2i
+
+---
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: php-s2i
+  labels:
+    app: php-s2i
+spec:
+  runPolicy: Serial
+
+  triggers:
+    - type: GitHub
+      github:
+        secret: mon-secret-webhook 
+
+  source:
+    type: Git
+    git:
+      uri: https://github.com/cheikamed/php-s2i-demo.git
+      ref: master
+
+  strategy:
+    type: Source
+    sourceStrategy:
+      from:
+        kind: ImageStreamTag
+        name: php:8.3-ubi9
+        namespace: openshift
+
+  output:
+    to:
+      kind: ImageStreamTag
+      name: php-s2i:latest
