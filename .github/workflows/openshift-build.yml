@@ -1,0 +1,26 @@
+name: OpenShift Build Trigger
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  trigger-build:
+    runs-on: self-hosted
+
+    steps:
+      - name: Vérifier OpenShift
+        run: |
+          export PATH="$HOME/.crc/bin:$PATH"
+
+          oc login https://api.crc.testing:6443 \
+            --token="${{ secrets.OPENSHIFT_TOKEN }}" \
+            --insecure-skip-tls-verify=true
+
+      - name: Déclencher le Build
+        run: |
+          export PATH="$HOME/.crc/bin:$PATH"
+
+          oc project testprojet
+          oc start-build php-s2i --follow
